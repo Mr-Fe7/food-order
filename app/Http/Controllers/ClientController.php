@@ -30,7 +30,12 @@ class ClientController extends Controller
     {
         abort_if($request->user()->is_admin, 403);
         $data = $request->validate(['delivery_address' => ['required', 'string', 'max:255']]);
-        RequestRecord::create($data + ['user_id' => $request->user()->id, 'item_id' => $item->id, 'item_title' => $item->title, 'status' => 'Готовится']);
+        RequestRecord::create($data + [
+            'user_id' => $request->user()->id,
+            'item_id' => $item->id,
+            'item_title' => $item->title,
+            'status' => 'Готовится',
+        ]);
 
         return redirect()->route('home')->with('success', 'Заказ оформлен.');
     }
